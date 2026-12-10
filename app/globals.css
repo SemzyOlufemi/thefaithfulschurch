@@ -1,0 +1,69 @@
+@import "tailwindcss";
+
+:root {
+  --background: #FBF8F2;
+  --foreground: #1C1024;
+
+  /* Brand tokens — royal purple & gold, grounded in sanctuary architecture */
+  --color-purple-deep: #330B57;   /* royal purple — primary */
+  --color-purple-bright: #6B21A8; /* secondary purple, gradients */
+  --color-purple-mist: #F3EAFB;   /* pale purple tint for washes */
+  --color-gold: #C9A227;          /* primary gold accent */
+  --color-gold-light: #E8C766;    /* highlight / hover gold */
+  --color-ink: #1C1024;           /* near-black, purple-tinted text */
+  --color-cream: #FBF8F2;         /* light background */
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-purple-deep: var(--color-purple-deep);
+  --color-purple-bright: var(--color-purple-bright);
+  --color-purple-mist: var(--color-purple-mist);
+  --color-gold: var(--color-gold);
+  --color-gold-light: var(--color-gold-light);
+  --color-ink: var(--color-ink);
+  --color-cream: var(--color-cream);
+  --font-display: var(--font-fraunces);
+  --font-body: var(--font-inter);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+}
+
+h1, h2, h3, h4, .font-display {
+  font-family: var(--font-display), Georgia, serif;
+}
+
+/* Signature arch motif — echoes a chapel window/doorway */
+.arch-top {
+  border-top-left-radius: 999px 120px;
+  border-top-right-radius: 999px 120px;
+}
+
+.arch-frame {
+  border-top-left-radius: 50% 18%;
+  border-top-right-radius: 50% 18%;
+}
+
+.hairline-gold {
+  background: linear-gradient(90deg, transparent, var(--color-gold), transparent);
+  height: 1px;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
